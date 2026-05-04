@@ -1,0 +1,14 @@
+<mvc:View controllerName="task2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page  title="products">
+    <List items="{/Products}">
+      <items>
+        <StandardListItem
+          title="{ProductName}"
+          description="{UnitPrice}"
+          info="{UnitsInStock}" />
+      </items>
+    </List>
+    </Page>
+</mvc:View>
