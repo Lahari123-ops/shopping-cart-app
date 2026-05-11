@@ -1,0 +1,33 @@
+<mvc:View
+  controllerName="task2.controller.View2"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc">
+
+  <Page title="Product Detail">
+
+  <Input id="qtyInput"
+       type="Number"
+       width="200px"
+       class="sapUiSmallMarginBottom"
+       placeholder="Enter quantity"/>
+    <content>
+     <VBox class="sapUiSmallMargin sapUiContentPadding">
+
+        <Text text="Name: {ProductName}" class="sapUiSmallMarginBottom sapUiTinyMarginTop"/>
+<Text text="Price: {UnitPrice}" class="sapUiSmallMarginBottom"/>
+<Text text="Stock: {UnitsInStock}" class="sapUiSmallMarginBottom"/>
+       
+
+        <Button text="Add to Cart"
+        type="Emphasized"
+        class="sapUiSmallMarginEnd"
+        press="addToCart"/>
+
+<Button text="Go to Cart"
+        type="Transparent"
+        press="goToCart"/>
+      </VBox>
+    </content>
+
+  </Page>
+</mvc:View>
