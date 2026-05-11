@@ -1,0 +1,85 @@
+<mvc:View
+  controllerName="task2.controller.Cart"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc">
+
+  <Page title="Cart">
+
+    <content>
+
+      <!-- LIST -->
+      <List items="{cart>/}" class="sapUiSmallMargin">
+
+        <items>
+          <CustomListItem>
+
+            <HBox justifyContent="SpaceBetween"
+                  alignItems="Center"
+                  class="sapUiSmallMargin">
+
+              <!-- LEFT SIDE -->
+              <VBox>
+
+                <Text text="{cart>ProductName}" />
+
+                <Text text="Price: {cart>UnitPrice}" />
+
+                <Text text="Qty: {cart>quantity}" />
+
+                <!-- DISCOUNT -->
+                <Text text="{= 'Discount: ' + (${cart>quantity} >= 10 ? '20%' : ${cart>quantity} >= 5 ? '10%' : '0%') }"/>
+
+                <!-- TOTAL -->
+                <Text text="{= 'Total: ' + (${cart>quantity} >= 10 ? (parseFloat(${cart>UnitPrice}) * ${cart>quantity}) * 0.8 : ${cart>quantity} >= 5 ? (parseFloat(${cart>UnitPrice}) * ${cart>quantity}) * 0.9 : parseFloat(${cart>UnitPrice}) * ${cart>quantity}) }"/>
+
+              </VBox>
+
+              <!-- RIGHT SIDE -->
+              <HBox alignItems="Center">
+
+                <Input value="{cart>quantity}"
+                       width="60px"/>
+
+                <Button text="Delete"
+                        type="Reject"
+                        press="onDelete"/>
+
+              </HBox>
+
+            </HBox>
+
+          </CustomListItem>
+        </items>
+
+      </List>
+
+      <!-- GRAND TOTAL -->
+      <HBox justifyContent="End"
+             class="sapUiSmallMargin">
+
+        <Text text="Grand Total: "/>
+
+        <Text id="grandTotalText"
+              text="0"/>
+
+      </HBox>
+
+      <!-- BUTTONS -->
+      <HBox justifyContent="Center"
+             class="sapUiSmallMarginTop">
+
+        <Button text="Clear Cart"
+                type="Emphasized"
+                press="onClear"/>
+
+        <Button text="Undo Delete"
+                press="onUndo"
+                class="sapUiTinyMarginBegin"/>
+
+      </HBox>
+
+    </content>
+
+  </Page>
+
+</mvc:View>

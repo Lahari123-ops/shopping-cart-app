@@ -1,14 +1,43 @@
-<mvc:View controllerName="task2.controller.View1"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page  title="products">
-    <List items="{/Products}">
-      <items>
-        <StandardListItem
-          title="{ProductName}"
-          description="{UnitPrice}"
-          info="{UnitsInStock}" />
-      </items>
-    </List>
-    </Page>
+<mvc:View
+  controllerName="task2.controller.View1"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc">
+
+  <Page title="Product List">
+
+    
+    <headerContent>
+      <Button icon="sap-icon://cart" press="goToCart"/>
+    </headerContent>
+     
+     <SearchField
+    width="100%"
+    liveChange="onSearch"/>
+
+    <content>
+      <List id="productList" items="{/Products}" class="sapUiSmallMargin">
+
+        <items>
+          <CustomListItem press="onItemPress" type="Active">
+
+            <HBox justifyContent="SpaceBetween"
+                  alignItems="Center"
+                  class="sapUiSmallMargin">
+
+              
+              <VBox>
+                <Text text="{ProductName}" class="sapUiSmallMarginBottom"/>
+                <Text text="Price: {UnitPrice}" class="sapUiTinyMarginBottom"/>
+                <Text text="Stock: {UnitsInStock}" />
+              </VBox>
+
+            </HBox>
+
+          </CustomListItem>
+        </items>
+
+      </List>
+    </content>
+
+  </Page>
 </mvc:View>

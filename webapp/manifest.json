@@ -17,7 +17,7 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "/V2/Northwind/Northwind.svc/",
+       "uri": "/V2/Northwind/Northwind.svc/",
         "type": "OData",
         "settings": {
           "annotations": [],
@@ -82,27 +82,39 @@
         "controlAggregation": "pages",
         "controlId": "app",
         "transition": "slide",
-        "type": "View",
         "viewType": "XML",
         "path": "task2.view",
         "async": true,
         "viewPath": "task2.view"
       },
       "routes": [
-        {
-          "name": "RouteView1",
-          "pattern": ":?query:",
-          "target": [
-            "TargetView1"
-          ]
-        }
-      ],
-      "targets": {
-        "TargetView1": {
-          "id": "View1",
-          "name": "View1"
-        }
-      }
+    {
+      "pattern": "",
+      "name": "view1",
+      "target": "view1"
+    },
+    {
+      "pattern": "product/{id}",
+      "name": "view2",
+      "target": "view2"
+    },
+    {
+      "pattern": "cart",
+      "name": "cart",
+      "target": "cart"
+    }
+  ],
+       "targets": {
+    "view1": {
+      "viewName": "View1"
+    },
+    "view2": {
+      "viewName": "View2"
+    },
+    "cart": {
+      "viewName": "Cart"
+    }
+  }
     },
     "rootView": {
       "viewName": "task2.view.App",

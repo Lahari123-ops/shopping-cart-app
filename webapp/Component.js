@@ -1,26 +1,22 @@
 sap.ui.define([
-    "sap/ui/core/UIComponent",
-    "task2/model/models"
-], (UIComponent, models) => {
-    "use strict";
+  "sap/ui/core/UIComponent",
+  "sap/ui/model/json/JSONModel"
+], function (UIComponent, JSONModel) {
+  "use strict";
 
-    return UIComponent.extend("task2.Component", {
-        metadata: {
-            manifest: "json",
-            interfaces: [
-                "sap.ui.core.IAsyncContentCreation"
-            ]
-        },
+  return UIComponent.extend("task2.Component", {
+    metadata: {
+      manifest: "json"
+    },
 
-        init() {
-            // call the base component's init function
-            UIComponent.prototype.init.apply(this, arguments);
+    init: function () {
+      UIComponent.prototype.init.apply(this, arguments);
 
-            // set the device model
-            this.setModel(models.createDeviceModel(), "device");
+      // 🔥 GLOBAL CART MODEL
+      var oCartModel = new JSONModel([]);
+      this.setModel(oCartModel, "cart");
 
-            // enable routing
-            this.getRouter().initialize();
-        }
-    });
+      this.getRouter().initialize();
+    }
+  });
 });
